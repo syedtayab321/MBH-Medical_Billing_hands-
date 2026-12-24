@@ -1,0 +1,4 @@
+import {blogPosts} from "@/content/blog";
+import {BlogExplorer} from "@/components/blog/BlogExplorer";
+export const metadata={title:"MBH Blog | Medical Billing Insights",description:"Search practical articles and guidance on medical billing, coding, denial management and revenue cycle operations."};
+export default function Blog(){return <><section className="page-hero"><div className="container"><div className="breadcrumbs"><a href="/">Home</a> / Blog</div><span className="eyebrow">THE MBH KNOWLEDGE CENTER</span><h1>Medical billing insights for better-informed practices.</h1><p>Search articles or browse topics covering medical billing, coding, denial management, specialty workflows and healthcare practice operations.</p></div></section><section className="section"><div className="container"><BlogExplorer posts={blogPosts}/></div></section></>}

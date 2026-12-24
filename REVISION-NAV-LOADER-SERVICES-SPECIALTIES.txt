@@ -1,0 +1,16 @@
+MBH project revision
+
+Changes:
+- Added a full-screen branded navigation transition overlay for internal page navigation.
+- Added a responsive, visually enhanced service directory with 10 service cards.
+- Retained and enhanced the dynamic service detail route for all 10 services.
+- Redesigned the specialty directory with responsive specialty cards.
+- Expanded specialty content with workflow stages and focus areas.
+- Rebuilt the specialty detail page layout; every specialty slug in src/content/specialties.ts has a generated detail page.
+- Kept the existing header, footer, blog and shared consultation form.
+
+Notes:
+- Navigation overlay appears for same-origin route changes and browser back/forward.
+- Search/filter changes within the same URL path do not trigger the full-screen overlay.
+- Run npm install, then npm run dev to review locally.
+- A production build was not run in this environment because dependencies are not installed.

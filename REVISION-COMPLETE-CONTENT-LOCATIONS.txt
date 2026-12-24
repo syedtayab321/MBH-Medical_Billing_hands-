@@ -1,0 +1,53 @@
+MBH PRO — COMPLETE CONTENT, LOCATION AND LEAD-GENERATION UPGRADE
+Date: 24 December 2026
+
+Implemented in the existing Next.js project while preserving the MBH visual identity, homepage story animation, service/specialty details, route loader and responsive structure.
+
+CONTENT / NAVIGATION
+- Homepage additions: structural scope counters, practice challenges, eight-step revenue-cycle lifecycle, in-house vs outsourced cost comparison calculator, credential-awareness section, EHR/practice-management platform discussion, FAQ, and consultation form.
+- Performance counters describe site content only (12 services, 46 specialty pages, 50 state guides, 8 workflow stages). They are not business performance claims.
+- Services expanded to 12 detail pages, including Medical Billing Consulting.
+- Specialties expanded to 46 detail pages, including Plastic Surgery, Home Health, Sleep Medicine and Podiatry.
+- Who We Serve expanded to 10 audience pages, including Dental Practices and Medical Billing Companies; audience detail pages now contain more specific workflow content.
+- Blog expanded to 16 posts. The listing supports text search, topic filters and 12 articles per page. Four new state-focused guides have matching local SVG thumbnails.
+- Added site-wide search and an HTML sitemap. XML sitemap now includes all service, specialty, audience, blog and 50 state guide URLs.
+- About and Contact pages expanded with clearer business information and consultation context.
+- Footer expanded with full contact information, directory links and conditional social icons.
+
+UNITED STATES LOCATIONS
+- Added US flag artwork, four regional illustrations and a schematic state tile map.
+- Added all 50 US states, searchable/filterable by region, with individual state detail pages.
+- Every state detail page includes Medicare, Medicaid and commercial payer workflow considerations, plus links to CMS state overview and state Medicaid agency resources.
+- State pages explicitly state that location guides do not prove active service coverage or payer participation. Payer requirements must be confirmed against current official sources and the relevant plan.
+
+LEAD FORM
+- Replaced browser-session demo storage with a server-side POST endpoint at /api/leads.
+- Added validation, a honeypot field, size guard and best-effort in-memory rate limiting.
+- Email delivery uses Resend and requires RESEND_API_KEY, LEADS_TO_EMAIL and LEADS_FROM_EMAIL.
+- The form does not show success when email delivery is unconfigured or fails.
+- Do not submit patient information or protected health information through the public marketing form.
+
+SEO / LEGAL / CONTACT
+- Configured canonical site URL default to https://mdbcpro.com and public contact details visible in the supplied reference material.
+- Added Organization and WebSite structured data, FAQPage and Article structured data, and expanded XML/HTML sitemaps.
+- Replaced starter legal copy with fuller draft Privacy Policy and Terms of Use. Qualified legal/privacy counsel must review and approve before launch.
+- Search page is marked noindex.
+- Social profile URLs remain blank because verified account URLs were not supplied; add them in src/config/site.ts.
+
+TRUTHFULNESS / ITEMS REQUIRING OWNER CONFIRMATION
+- No competitor performance percentages, client counts, employee counts, savings guarantees or processing-time guarantees were copied.
+- CPC, CPB, CPMA and CPPM are presented only as examples of professional credentials, not as claims about MBH staff.
+- EHR/practice-management platform names are examples for discussion, not claimed partners or pre-built integrations.
+- Client testimonials were replaced with partnership principles until approved client quotes and permissions are available.
+- Confirm legal business name, phone, email and office address before launch.
+- Confirm actual state service availability and assigned-team qualifications before making public claims.
+- The hero video file public/videos/home-hero.mp4 is still an owner-supplied asset placeholder; the existing poster/illustration remains as fallback.
+
+VALIDATION
+- TypeScript/TSX syntax transpilation passed for all 47 source files.
+- All SVG assets parse successfully.
+- CSS brace balance passed.
+- Data checks passed: 50 states, 12 services, 46 specialties and 16 blog posts.
+- All 16 blog image references exist.
+- Static internal route audit found no invalid service, specialty, audience or state links.
+- A full Next.js production build was not run because npm ci timed out in this environment and dependencies could not be installed. Run npm ci and npm run build in the deployment environment before publishing.

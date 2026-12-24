@@ -1,0 +1,25 @@
+MBH WEBSITE REVISION NOTES
+
+1. About page scroll story
+- Corrected the desktop story grid so the left column has a defined, responsive width.
+- Prevented paragraph text from collapsing into narrow vertical word wrapping.
+- Shortened the desktop pinned-scroll sequence from 400vh to 250vh.
+- Tightened the four story steps with shorter, clearer copy.
+- Kept the mobile layout in normal document flow.
+
+2. Blog section
+- Added a direct Blog item to the primary navigation (replacing the hidden Resources mega-menu).
+- Added a three-article preview section to the homepage with a View all articles link.
+- Kept the /blog listing as the site's blog section and configured it to show 12 posts per page.
+- Confirmed the project contains 12 blog articles, so all 12 appear on the first page.
+
+3. Files changed
+- src/components/animations/StoryScroll.tsx
+- src/app/globals.css
+- src/config/navigation.ts
+- src/app/page.tsx
+- src/app/blog/page.tsx
+
+Validation
+- Source edits and route/content references were inspected.
+- Full Next.js production build was not run because dependencies are not installed in this environment.

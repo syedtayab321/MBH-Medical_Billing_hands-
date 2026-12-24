@@ -1,0 +1,1 @@
+Place a licensed, optimized MP4 named home-hero.mp4 in this folder. The homepage uses a poster fallback until then. Recommended: short, muted, loopable 8–15 second video, 1080p or lower, compressed for web.

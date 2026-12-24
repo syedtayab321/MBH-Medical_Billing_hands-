@@ -1,0 +1,3 @@
+import {SiteSearch} from "@/components/layout/SiteSearch";
+export const metadata={title:"Search MBH",description:"Search MBH medical billing services, specialties, blog articles and United States state guides.",robots:{index:false,follow:true}};
+export default function SearchPage(){return <><section className="page-hero"><div className="container"><div className="breadcrumbs"><a href="/">Home</a> / Search</div><span className="eyebrow">SEARCH THE WEBSITE</span><h1>What are you looking for?</h1><p>Find a service, specialty, article, audience or location guide.</p></div></section><section className="section"><div className="container"><SiteSearch/></div></section></>}

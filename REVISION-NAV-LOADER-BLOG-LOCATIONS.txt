@@ -1,0 +1,24 @@
+MBH revision – navigation loader, blog thumbnails and locations
+
+Changes made:
+1. Navigation loader
+- Replaced the earlier loader with a capture-phase internal-link listener so it runs before Next.js Link click handlers.
+- Added a 620ms minimum visible time and a 9-second failsafe.
+- Supports internal navigation and browser back/forward.
+- Ignores external links, downloads, new-tab links and same-path anchors.
+- Added data-scroll-behavior="smooth" to the root html element to address the Next.js warning.
+
+2. Blog thumbnails
+- Created 12 distinct local SVG illustrations, one for each existing blog article.
+- Blog cards now use descriptive alt text and lazy image loading.
+- No remote image dependency is required.
+
+3. Locations
+- Rebuilt the locations landing page with a clear US-service hero, region groupings, state cards and map/location iconography.
+- Rebuilt each state detail page with consistent styling, practice considerations, service workflow cards and consultation CTA.
+- Preserved the existing 16 state routes.
+
+Verification:
+- Confirmed all 12 blog image references resolve to local files.
+- ZIP integrity is checked after packaging.
+- A Next.js production build was not run because this extracted project has no node_modules installed. Run npm install and npm run build in your local project to verify the full build.
