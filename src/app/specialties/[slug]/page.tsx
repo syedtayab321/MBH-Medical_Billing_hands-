@@ -32,6 +32,18 @@ export default async function Specialty({params}:{params:Promise<{slug:string}>}
         <div className="specialty-workflow-grid">
           {s.workflow.map((step,i)=><article className="specialty-workflow-card" key={step.title}><span>0{i+1}</span><div className="specialty-workflow-icon">{i===0?<Stethoscope/>:i===1?<ClipboardCheck/>:<ChartNoAxesCombined/>}</div><h3>{step.title}</h3><p>{step.text}</p></article>)}
         </div>
+        <section className="specialty-context-section">
+          <div className="specialty-context-heading">
+            <span className="eyebrow">MAKE THE WORKFLOW SPECIFIC</span>
+            <h2>Details worth understanding before work begins.</h2>
+            <p>These questions help connect the specialty's day-to-day services with the administrative process. The exact requirements should be checked against current payer guidance and your practice's own policies.</p>
+          </div>
+          <div className="specialty-context-grid">
+            <article><span><Stethoscope/></span><h3>Services and visit mix</h3><p>Clarify the visits, procedures, settings and provider types that make up the practice's service mix.</p></article>
+            <article><span><ClipboardCheck/></span><h3>Documentation and coding</h3><p>Understand what documentation is available, how charges are captured and where coding review or clarification is needed.</p></article>
+            <article><span><ShieldCheck/></span><h3>Payer rules and follow-up</h3><p>Identify eligibility, authorization, claim edits, appeal pathways and follow-up responsibilities that apply.</p></article>
+          </div>
+        </section>
         <div className="specialty-detail-columns">
           <main className="specialty-detail-main">
             <span className="eyebrow">PRACTICE-SPECIFIC CONSIDERATIONS</span>

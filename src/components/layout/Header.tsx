@@ -17,7 +17,7 @@ export function Header() {
   const navItems = mainNavigation as readonly NavItem[];
 
   return (
-    <header className="site-header" onMouseLeave={() => setActiveMega(null)}>
+    <header className="site-header">
       <div className="topbar">
         <div className="container topbar-inner">
           <span className="topbar-promise"><ShieldCheck size={14}/> A dedicated partner for your medical billing operations</span>
@@ -36,12 +36,17 @@ export function Header() {
         </button>
         <nav className={`main-nav ${mobileOpen ? "nav-open" : ""}`} aria-label="Main navigation">
           {navItems.map((item) => (
-            <div className={`nav-item ${activeMega === item.label ? "nav-item-active" : ""}`} key={item.href}>
+            <div
+              className={`nav-item ${activeMega === item.label ? "nav-item-active" : ""}`}
+              key={item.href}
+              onMouseEnter={() => { if (item.mega && !mobileOpen) setActiveMega(item.label); }}
+              onMouseLeave={() => setActiveMega(null)}
+            >
               <Link href={item.href} onClick={() => { setMobileOpen(false); setActiveMega(null); }}>{item.label}</Link>
               {item.mega && item.columns && (
                 <>
                   <button className="submenu-toggle" aria-label={`Toggle ${item.label} menu`} aria-expanded={activeMega === item.label} onClick={() => setActiveMega(activeMega === item.label ? null : item.label)}><ChevronDown size={14}/></button>
-                  <div className={`mega-menu ${activeMega === item.label ? "mega-open" : ""}`}>
+                  <div className={`mega-menu ${activeMega === item.label ? "mega-open" : ""}`} onMouseEnter={() => setActiveMega(item.label)}>
                     <div className="mega-intro">
                       <span className="mega-kicker">EXPLORE MBH</span>
                       <strong>{item.label === "Services" ? "Complete revenue cycle support" : item.label}</strong>

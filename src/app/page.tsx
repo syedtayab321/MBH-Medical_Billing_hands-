@@ -10,6 +10,7 @@ import { StoryScroll } from "@/components/animations/StoryScroll";
 import { blogPosts } from "@/content/blog";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { HomeGrowthSections } from "@/components/sections/HomeGrowthSections";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 
 const serviceIcons = [WalletCards, FileCheck2, ChartNoAxesCombined, ShieldCheck, Activity, ClipboardCheck];
 const capabilities = [
@@ -26,7 +27,12 @@ function NetworkVisual() {
     <div className="network-node node-payer"><Building2/><span>Insurance<br/>Payers</span></div>
     <div className="network-node node-lab"><FlaskConical/><span>Laboratories</span></div>
     <div className="network-node node-hospital"><Activity/><span>Health<br/>Systems</span></div>
-    <div className="network-core"><span className="core-mark">MBH</span><strong>Claims workflow</strong><small>Connected revenue cycle</small><div className="core-pills"><i/><i/><i/></div></div>
+    <div className="network-core"><span className="core-mark">MBH</span><strong>Claims workflow</strong><small>Connected revenue cycle</small><div className="core-status" aria-label="Revenue cycle workflow statuses">
+      <span className="core-status-line status-line-one">Eligibility verified</span>
+      <span className="core-status-line status-line-two">Claims submitted</span>
+      <span className="core-status-line status-line-three">Payments tracked</span>
+    </div>
+    <div className="core-status-dots" aria-hidden="true"><i/><i/><i/></div></div>
     <div className="network-node node-specialty"><HeartHandshake/><span>Specialty<br/>Providers</span></div>
   </div>;
 }
@@ -62,7 +68,7 @@ export default function Home() {
 
     <section className="mbh-benefit-strip" aria-label="MBH service principles"><div className="container mbh-benefit-grid"><div><ShieldCheck/><span><b>Careful claim workflows</b><small>Detail-oriented billing support</small></span></div><div><HeartHandshake/><span><b>Responsive partnership</b><small>Communication that keeps you informed</small></span></div><div><ChartNoAxesCombined/><span><b>Revenue cycle visibility</b><small>Useful follow-up and reporting</small></span></div><div><Stethoscope/><span><b>Healthcare focused</b><small>Support shaped around your practice</small></span></div></div></section>
 
-    <section className="about-story-wrap home-about-story"><div className="container"><SectionHeading eyebrow="ABOUT MBH" title="A partner in every step of your revenue cycle." description="Scroll through our approach. The story and visual update together, then the rest of the homepage continues naturally." center/></div><StoryScroll/></section>
+    <section className="about-story-wrap home-about-story" aria-label="About MBH"><StoryScroll/></section>
 
     <section className="oa-service-stories section">
       <div className="container oa-story-row">
@@ -79,7 +85,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="oa-products section section-soft"><div className="container"><SectionHeading eyebrow="OUR SOLUTIONS" title="Revenue cycle services built around your organization" description="Explore the capabilities that help support accurate billing, organized follow-up and a more informed revenue cycle." center/><div className="oa-product-grid">{services.slice(0,5).map((s,i)=>{const Icon=serviceIcons[i%serviceIcons.length];return <Reveal key={s.slug} delay={i*.05}><a className="oa-product-card" href={`/services/${s.slug}`}><span className="oa-product-icon"><Icon/></span><h3>{s.title}</h3><small>Medical billing & revenue cycle services</small><p>{s.short}</p><b>More details <ArrowRight size={15}/></b></a></Reveal>})}<a className="oa-product-more" href="/services"><strong>Explore all services</strong><ArrowRight size={27}/></a></div></div></section>
+    <section className="oa-products section section-soft"><div className="container"><SectionHeading eyebrow="OUR SOLUTIONS" title="Revenue cycle services built around your organization" description="Explore the capabilities that help support accurate billing, organized follow-up and a more informed revenue cycle." center/><div className="oa-product-grid">{services.slice(0,6).map((s,i)=>{const Icon=serviceIcons[i%serviceIcons.length];return <Reveal key={s.slug} delay={i*.05}><a className="oa-product-card" href={`/services/${s.slug}`}><span className="oa-product-icon"><Icon/></span><h3>{s.title}</h3><small>MEDICAL BILLING & REVENUE CYCLE SUPPORT</small><p>{s.description}</p><b>Explore service <ArrowRight size={15}/></b></a></Reveal>})}<a className="oa-product-more" href="/services"><strong>Explore all services</strong><ArrowRight size={27}/></a></div></div></section>
 
     <section className="oa-resources section"><div className="container"><SectionHeading eyebrow="KNOWLEDGE & SUPPORT" title="Resources for a more informed practice" description="Explore practical information about billing operations, claim workflows and revenue cycle management."/><div className="oa-resource-grid"><a href="/blog"><BookOpen/><strong>Billing insights</strong><span>Read articles and practical guidance</span><ArrowUpRight/></a><a href="/specialties"><Stethoscope/><strong>Specialty support</strong><span>Explore specialty-focused services</span><ArrowUpRight/></a><a href="/contact"><FileText/><strong>Talk with our team</strong><span>Discuss your billing requirements</span><ArrowUpRight/></a></div></div></section>
 
@@ -95,9 +101,9 @@ export default function Home() {
 
     <section className="oa-trust section"><div className="container"><div className="oa-trust-head"><div><span className="eyebrow">A PARTNER YOU CAN WORK WITH</span><h2>Solutions built on clarity, communication and care.</h2></div><p>We believe strong billing operations depend on consistent processes, transparent communication and attention to the details that matter to your organization.</p></div><div className="oa-trust-grid"><div><BadgeCheck/><strong>Process-minded</strong><span>Structured workflows and attention to detail.</span></div><div><ShieldCheck/><strong>Security-conscious</strong><span>Respect for sensitive healthcare information.</span></div><div><HeartHandshake/><strong>People-focused</strong><span>Responsive communication and collaboration.</span></div><div><ChartNoAxesCombined/><strong>Insight-driven</strong><span>Reporting that helps teams plan next steps.</span></div></div></div></section>
 
-    <section className="section oa-specialties"><div className="container"><SectionHeading eyebrow="WHO WE SUPPORT" title="Specialty-aware support for different care settings" description="Every specialty has its own operational details. Explore the practice areas we can support and discuss the requirements that matter to your organization." center/><div className="specialty-grid">{specialties.slice(0,12).map(s=><a className="specialty-chip" href={`/specialties/${s.slug}`} key={s.slug}><Stethoscope size={16}/>{s.name}</a>)}</div><div className="oa-centered-cta"><Button href="/specialties" variant="outline">View all specialties <ArrowRight size={15}/></Button></div></div></section>
+    <section className="section oa-specialties"><div className="container"><SectionHeading eyebrow="WHO WE SUPPORT" title="Specialty-aware support for different care settings" description="Every specialty has its own operational details. Explore the practice areas we can support and discuss the requirements that matter to your organization." center/><div className="specialty-detail-grid">{specialties.slice(0,6).map((s,i)=><a className="specialty-detail-card" href={`/specialties/${s.slug}`} key={s.slug}><span className="specialty-detail-icon"><Stethoscope size={22}/></span><span className="specialty-detail-number">SPECIALTY {String(i+1).padStart(2,"0")}</span><h3>{s.name}</h3><p>{s.description}</p><b>Explore specialty <ArrowRight size={15}/></b></a>)}</div><div className="oa-centered-cta"><Button href="/specialties" variant="outline">View all specialties <ArrowRight size={15}/></Button></div></div></section>
 
-    <section className="section partnership-principles"><div className="container"><div className="testimonial-heading"><div><span className="eyebrow">THE MBH APPROACH</span><h2>What a thoughtful billing partnership should deliver.</h2><p>Clear expectations and accountable workflows matter more than unsupported promises.</p></div><div className="testimonial-heading-mark"><span>MBH</span><small>MEDICAL BILLING HANDS</small></div></div><div className="partnership-principle-grid"><article><span>01</span><ShieldCheck/><h3>Clear responsibilities</h3><p>Agree on who owns each task, handoff, escalation and approval before work begins.</p></article><article><span>02</span><HeartHandshake/><h3>Responsive communication</h3><p>Set practical communication channels and review cadence that fit the practice's needs.</p></article><article><span>03</span><ChartNoAxesCombined/><h3>Useful operational insight</h3><p>Use agreed definitions and reporting to understand activity, exceptions and next steps.</p></article></div><p className="partnership-principle-note">Verified client testimonials and case studies can be added when MBH has approved quotes, names, roles and permission to publish them.</p></div></section>
+    <TestimonialsSection/>
     <HomeGrowthSections/>
     <CTA/>
   </>;

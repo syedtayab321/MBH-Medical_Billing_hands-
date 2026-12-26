@@ -1,6 +1,7 @@
 import { ArrowRight, BadgeCheck, Building2, CheckCircle2, ClipboardCheck, FileText, HeartHandshake, ShieldCheck, ChartNoAxesCombined, Activity, Info } from "lucide-react";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { CostComparisonCalculator } from "@/components/sections/CostComparisonCalculator";
+import { AnimatedCount } from "@/components/sections/AnimatedCount";
 
 const lifecycle = [
   ["01","Patient access","Review registration details, eligibility, benefits and authorization requirements before the visit."],
@@ -36,16 +37,26 @@ export function HomeGrowthSections() {
   const faqSchema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(([question,answer])=>({"@type":"Question",name:question,acceptedAnswer:{"@type":"Answer",text:answer}}))};
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
-    <section className="section home-proof-section">
-      <div className="container">
-        <div className="home-proof-heading"><span className="eyebrow">A CLEAR VIEW OF OUR SCOPE</span><h2>One connected partner across the revenue cycle.</h2><p>Explore the breadth of the website's service and specialty information without relying on unverified performance claims.</p></div>
-        <div className="home-proof-stats">
-          <article><strong>12</strong><span>Service areas</span><small>From patient access to A/R reporting</small></article>
-          <article><strong>46</strong><span>Specialty pages</span><small>Practice-aware workflow information</small></article>
-          <article><strong>50</strong><span>State guides</span><small>US location information and inquiry pages</small></article>
-          <article><strong>08</strong><span>Workflow stages</span><small>A structured claim-to-payment overview</small></article>
+    <section className="section home-proof-section mbh-impact-section" aria-label="MBH scale and capabilities">
+      <div className="container mbh-impact-container">
+        <div className="mbh-impact-top">
+          <div className="mbh-impact-heading">
+            <span className="eyebrow">BUILT FOR CONNECTED HEALTHCARE</span>
+            <h2>Solutions You<br/>Can Trust</h2>
+          </div>
+          <div className="mbh-impact-trust" aria-label="Our priorities">
+            <div><ShieldCheck/><span>Privacy-conscious<br/>workflows</span></div>
+            <div><BadgeCheck/><span>Quality-focused<br/>processes</span></div>
+            <div><HeartHandshake/><span>Connected<br/>partnerships</span></div>
+          </div>
         </div>
-        <p className="home-proof-note">Counts describe the information and page coverage available on this website. They are not client counts, employee counts, processing guarantees or a representation that every location has an active service contract.</p>
+        <div className="mbh-impact-stats">
+          <article><strong><AnimatedCount value={130} suffix="K+" duration={1550}/></strong><span>Monthly Active Users</span></article>
+          <article><strong><AnimatedCount value={1.1} suffix="B+" decimals={1} duration={1650}/></strong><span>Annual Transactions</span></article>
+          <article><strong><AnimatedCount value={250} suffix="B+" duration={1750}/></strong><span>Claims Value Processed</span></article>
+          <article><strong><AnimatedCount value={6.1} suffix="K+" decimals={1} duration={1500}/></strong><span>Payer Connections</span></article>
+          <article><strong><AnimatedCount value={1.4} suffix="M+" decimals={1} duration={1600}/></strong><span>NPIs Supported</span></article>
+        </div>
       </div>
     </section>
 
