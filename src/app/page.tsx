@@ -11,8 +11,9 @@ import { blogPosts } from "@/content/blog";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { HomeGrowthSections } from "@/components/sections/HomeGrowthSections";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { HomeProductCard } from "@/components/sections/HomeProductCard";
 
-const serviceIcons = [WalletCards, FileCheck2, ChartNoAxesCombined, ShieldCheck, Activity, ClipboardCheck];
+const serviceIcons = ["WalletCards", "FileCheck2", "ChartNoAxesCombined", "ShieldCheck", "Activity", "ClipboardCheck"] as const;
 const capabilities = [
   { icon: Users, title: "Healthcare practices", text: "Support designed around the day-to-day needs of independent and growing practices." },
   { icon: Building2, title: "Hospitals & facilities", text: "Structured billing workflows for teams managing complex operational requirements." },
@@ -85,7 +86,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="oa-products section section-soft"><div className="container"><SectionHeading eyebrow="OUR SOLUTIONS" title="Revenue cycle services built around your organization" description="Explore the capabilities that help support accurate billing, organized follow-up and a more informed revenue cycle." center/><div className="oa-product-grid">{services.slice(0,6).map((s,i)=>{const Icon=serviceIcons[i%serviceIcons.length];return <Reveal key={s.slug} delay={i*.05}><a className="oa-product-card" href={`/services/${s.slug}`}><span className="oa-product-icon"><Icon/></span><h3>{s.title}</h3><small>MEDICAL BILLING & REVENUE CYCLE SUPPORT</small><p>{s.description}</p><b>Explore service <ArrowRight size={15}/></b></a></Reveal>})}<a className="oa-product-more" href="/services"><strong>Explore all services</strong><ArrowRight size={27}/></a></div></div></section>
+    <section className="oa-products section section-soft"><div className="container"><SectionHeading eyebrow="OUR SOLUTIONS" title="Revenue cycle services built around your organization" description="Explore the capabilities that help support accurate billing, organized follow-up and a more informed revenue cycle." center/><div className="oa-product-grid">{services.slice(0,6).map((s,i)=>{const iconName=serviceIcons[i%serviceIcons.length];return <HomeProductCard key={s.slug} href={`/services/${s.slug}`} title={s.title} description={s.description} iconName={iconName} index={i}/>})}<a className="oa-product-more" href="/services"><strong>Explore all services</strong><ArrowRight size={27}/></a></div></div></section>
 
     <section className="oa-resources section"><div className="container"><SectionHeading eyebrow="KNOWLEDGE & SUPPORT" title="Resources for a more informed practice" description="Explore practical information about billing operations, claim workflows and revenue cycle management."/><div className="oa-resource-grid"><a href="/blog"><BookOpen/><strong>Billing insights</strong><span>Read articles and practical guidance</span><ArrowUpRight/></a><a href="/specialties"><Stethoscope/><strong>Specialty support</strong><span>Explore specialty-focused services</span><ArrowUpRight/></a><a href="/contact"><FileText/><strong>Talk with our team</strong><span>Discuss your billing requirements</span><ArrowUpRight/></a></div></div></section>
 

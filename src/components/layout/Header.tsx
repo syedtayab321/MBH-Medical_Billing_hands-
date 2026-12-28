@@ -16,6 +16,11 @@ export function Header() {
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const navItems = mainNavigation as readonly NavItem[];
 
+  const toggleMobileNavigation = () => {
+    if (mobileOpen) setActiveMega(null);
+    setMobileOpen(!mobileOpen);
+  };
+
   return (
     <header className="site-header">
       <div className="topbar">
@@ -31,7 +36,7 @@ export function Header() {
         <Link href="/" className="brand" aria-label={`${siteConfig.name} ${siteConfig.fullName} home`} onClick={() => setMobileOpen(false)}>
           <img src={siteConfig.logo} alt={`${siteConfig.name} ${siteConfig.fullName}`} width="190" height="62" />
         </Link>
-        <button className="mobile-toggle" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>
+        <button className="mobile-toggle" aria-label={mobileOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileOpen} onClick={toggleMobileNavigation}>
           {mobileOpen ? <X/> : <Menu/>}
         </button>
         <nav className={`main-nav ${mobileOpen ? "nav-open" : ""}`} aria-label="Main navigation">

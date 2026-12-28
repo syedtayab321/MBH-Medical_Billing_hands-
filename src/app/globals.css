@@ -1658,3 +1658,72 @@ body,html{max-width:100%}
 }
 
 .state-tile:hover>span:last-child{color:#fff}
+
+
+/* MBH homepage refinement: deep-blue solution cards and restrained motion */
+.home-product-motion{min-width:0;height:100%}
+.home-product-motion .oa-product-card{
+  isolation:isolate;overflow:hidden;min-height:330px;height:100%;align-items:flex-start;text-align:left;
+  padding:29px 27px 25px;border:1px solid rgba(143,205,255,.22);border-radius:20px;
+  color:#fff;background:linear-gradient(148deg,#123b70 0%,#0b2d58 52%,#071f42 100%);
+  box-shadow:0 16px 38px rgba(1,17,42,.22);transition:border-color .3s,box-shadow .3s,background .3s;
+}
+.home-product-motion .oa-product-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.48;background:radial-gradient(circle at 90% 0%,rgba(36,190,232,.24),transparent 42%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.035),transparent 72%);pointer-events:none}
+.home-product-motion .oa-product-card:hover{border-color:rgba(80,211,246,.78);background:linear-gradient(148deg,#17477e 0%,#0c3565 52%,#08254b 100%);box-shadow:0 25px 55px rgba(0,18,48,.34)}
+.home-product-motion .oa-product-icon{position:relative;z-index:1;width:58px;height:58px;margin:0 0 21px;border:1px solid rgba(112,222,255,.35);border-radius:17px;background:linear-gradient(145deg,rgba(39,192,231,.2),rgba(58,111,224,.24));color:#70e2f6;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 9px 25px rgba(0,13,38,.16);transition:transform .35s,background .35s}
+.home-product-motion .oa-product-icon svg{width:26px;height:26px;stroke-width:1.8}
+.home-product-motion .oa-product-card:hover .oa-product-icon{transform:translateY(-3px) rotate(-4deg);background:linear-gradient(145deg,rgba(39,192,231,.32),rgba(58,111,224,.34))}
+.home-product-motion .oa-product-card h3{position:relative;z-index:1;min-height:0;margin:0 0 9px;color:#fff;font-size:19px;line-height:1.3;letter-spacing:-.35px;text-align:left}
+.home-product-motion .oa-product-card>small{position:relative;z-index:1;color:#83d9f1;font-size:9px;font-weight:800;letter-spacing:1px;line-height:1.6;text-align:left}
+.home-product-motion .oa-product-card p{position:relative;z-index:1;max-width:none;margin:17px 0 22px;color:#d0dfef;font-size:12px;line-height:1.8}
+.home-product-motion .oa-product-card>b{position:relative;z-index:1;display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:15px;border-top:1px solid rgba(173,220,247,.2);color:#8ce7f5;font-size:11px;font-weight:800}
+.home-product-motion .oa-product-card>b svg{transition:transform .25s}
+.home-product-motion .oa-product-card:hover>b svg{transform:translateX(5px)}
+.product-card-glow{position:absolute;z-index:0;right:-70px;bottom:-100px;width:210px;height:210px;border-radius:50%;background:rgba(22,170,224,.13);filter:blur(35px);pointer-events:none;transition:transform .5s,opacity .5s;opacity:.65}
+.home-product-motion .oa-product-card:hover .product-card-glow{transform:scale(1.35);opacity:1}
+
+/* Homepage motion details */
+.oa-hero{position:relative;isolation:isolate;overflow:hidden}
+.oa-hero:before{content:"";position:absolute;z-index:-1;inset:-20% -10% auto auto;width:min(62vw,760px);height:min(62vw,760px);border-radius:50%;background:radial-gradient(circle,rgba(51,177,229,.13),rgba(73,113,225,.045) 42%,transparent 70%);animation:mbhAmbientDrift 13s ease-in-out infinite alternate;pointer-events:none}
+.oa-hero-copy .eyebrow{animation:mbhFadeUp .8s .08s both}
+.oa-hero-copy h1{animation:mbhFadeUp .9s .16s both}
+.oa-hero-copy>p{animation:mbhFadeUp .9s .25s both}
+.hero-actions{animation:mbhFadeUp .9s .34s both}
+.oa-hero-points{animation:mbhFadeUp .9s .43s both}
+.oa-hero-media{transform-origin:center;animation:mbhMediaEnter 1.05s .18s both}
+.network-core{animation:mbhCoreFloat 6s ease-in-out infinite}
+.network-node{animation:mbhNodeFloat 5.5s ease-in-out infinite}
+.node-payer{animation-delay:-1.2s}.node-lab{animation-delay:-2.1s}.node-hospital{animation-delay:-3s}.node-specialty{animation-delay:-.7s}
+.media-caption{animation:mbhFadeUp .8s .7s both}
+.oa-blue-banner{animation:mbhBannerGlow 7s ease-in-out infinite alternate}
+.mbh-benefit-grid>div{transition:transform .3s ease,background .3s ease}
+.mbh-benefit-grid>div:hover{transform:translateY(-4px)}
+.oa-story-row .oa-story-copy h2{ text-wrap:balance }
+.oa-resource-grid>a{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease}
+.oa-resource-grid>a:hover{box-shadow:0 16px 34px rgba(15,54,90,.1);border-color:#6fc6e7}
+.home-blog-grid>*{transition:transform .35s ease,box-shadow .35s ease}
+.home-blog-grid>*:hover{transform:translateY(-6px)}
+@keyframes mbhFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mbhMediaEnter{from{opacity:0;transform:translateY(24px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mbhAmbientDrift{from{transform:translate3d(2%,0,0) scale(.94)}to{transform:translate3d(-5%,7%,0) scale(1.08)}}
+@keyframes mbhCoreFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes mbhNodeFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes mbhBannerGlow{from{box-shadow:0 14px 34px rgba(4,37,87,.12)}to{box-shadow:0 20px 48px rgba(4,37,87,.22)}}
+
+/* Mobile dropdowns: never let :focus-within override the explicit open/closed state. */
+@media(max-width:900px){
+  .main-nav .nav-item>.mega-menu{display:none!important}
+  .main-nav .nav-item>.mega-menu.mega-open{display:grid!important}
+  .main-nav .nav-item:focus-within>.mega-menu:not(.mega-open){display:none!important}
+  .main-nav .submenu-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .main-nav .submenu-toggle svg{transition:transform .2s ease}
+}
+@media(max-width:600px){
+  .home-product-motion .oa-product-card{min-height:0;padding:25px 23px 22px}
+  .home-product-motion .oa-product-card h3{font-size:18px}
+  .home-product-motion .oa-product-card p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .oa-hero:before,.oa-hero-copy .eyebrow,.oa-hero-copy h1,.oa-hero-copy>p,.hero-actions,.oa-hero-points,.oa-hero-media,.network-core,.network-node,.media-caption,.oa-blue-banner{animation:none!important}
+  .home-product-motion .oa-product-card,.home-product-motion .oa-product-icon,.product-card-glow,.oa-resource-grid>a,.home-blog-grid>*{transition:none!important}
+}
