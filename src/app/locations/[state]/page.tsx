@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/sections/CTA";
+import { StateDetailFlag } from "@/components/locations/StateDetailFlag";
 import { Button } from "@/components/ui/Button";
 import { stateLocations, getStateBySlug } from "@/content/locations";
 import { MapPin, Building2, ShieldCheck, ArrowRight, ClipboardCheck, ChartNoAxesCombined, Landmark, FileSearch, Users } from "lucide-react";
@@ -16,7 +17,7 @@ export default async function StatePage({params}:{params:Promise<{state:string}>
       <div className="container">
         <div className="breadcrumbs"><a href="/">Home</a> / <a href="/locations">United States locations</a> / {item.name}</div>
         <span className="eyebrow">UNITED STATES · {item.region.toUpperCase()} REGION</span>
-        <div className="state-detail-title"><span className="state-detail-code state-detail-flag"><img src={`https://flagcdn.com/us-${item.abbr.toLowerCase()}.svg`} alt={`${item.name} state flag`} width="72" height="48" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src="/images/united-states-flag.svg";}}/><b>{item.abbr}</b></span><div><h1>Medical billing information for {item.name}.</h1><p>A state guide to help start a conversation about your practice's billing workflow, payer mix and operational requirements.</p></div></div>
+        <div className="state-detail-title"><span className="state-detail-code state-detail-flag"><StateDetailFlag abbr={item.abbr} name={item.name} /><b>{item.abbr}</b></span><div><h1>Medical billing information for {item.name}.</h1><p>A state guide to help start a conversation about your practice's billing workflow, payer mix and operational requirements.</p></div></div>
         <div className="state-detail-proof"><span><ShieldCheck/> Practice-focused workflows</span><span><ClipboardCheck/> Organized billing support</span><span><ChartNoAxesCombined/> Clear operational insight</span></div>
       </div>
     </section>
