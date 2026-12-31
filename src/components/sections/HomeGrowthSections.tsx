@@ -2,6 +2,7 @@ import { ArrowRight, BadgeCheck, Building2, CheckCircle2, ClipboardCheck, FileTe
 import { LeadForm } from "@/components/forms/LeadForm";
 import { CostComparisonCalculator } from "@/components/sections/CostComparisonCalculator";
 import { AnimatedCount } from "@/components/sections/AnimatedCount";
+import { SoftwareLogoMarquee } from "@/components/sections/SoftwareLogoMarquee";
 
 const lifecycle = [
   ["01","Patient access","Review registration details, eligibility, benefits and authorization requirements before the visit."],
@@ -21,7 +22,6 @@ const challenges = [
   ["Staffing pressure","Discuss which billing tasks can be coordinated externally and which remain with the practice."],
   ["Changing payer rules","Build a process for checking current payer guidance rather than relying on assumptions."]
 ];
-const systems = ["AdvancedMD","athenahealth","Allscripts / Veradigm","eClinicalWorks","Epic","Oracle Health","NextGen Healthcare","Tebra","DrChrono","Practice Fusion"];
 const faqs = [
   ["What does medical billing outsourcing include?","Scope varies by organization. It may include charge entry, claim preparation, submission, payment posting, denial follow-up, A/R work and reporting. Responsibilities should be documented before work begins."],
   ["Can MBH support different medical specialties?","The website covers a broad range of specialty workflows. The appropriate scope depends on your services, documentation, systems, payer mix and staffing model."],
@@ -89,7 +89,7 @@ export function HomeGrowthSections() {
     </section>
 
     <section className="section section-soft technology-section">
-      <div className="container"><div className="section-heading section-center"><span className="eyebrow">PRACTICE TECHNOLOGY</span><h2>Tell us which systems your team uses.</h2><p>These are examples of EHR and practice-management platforms that may come up in a workflow discussion. Their appearance here does not imply a formal partnership, certification or pre-built integration.</p></div><div className="technology-grid">{systems.map((system,i)=><div className="technology-card" key={system}><span>0{i+1}</span><strong>{system}</strong><small>Compatibility to be assessed</small></div>)}</div><p className="technology-disclaimer">Any access, data transfer or integration must be reviewed for technical feasibility, contractual permissions and applicable privacy/security requirements.</p></div>
+      <div className="container"><div className="section-heading section-center"><span className="eyebrow">PRACTICE TECHNOLOGY</span><h2>Software platforms in the healthcare ecosystem.</h2><p>We can discuss the EHR and practice-management systems your team works with and assess workflow compatibility.</p></div><SoftwareLogoMarquee/><p className="technology-disclaimer">Software logos and marks are displayed for platform identification only. Their appearance does not imply endorsement, a formal partnership, certification or a pre-built integration. Any access, data transfer or integration must be reviewed for technical feasibility, contractual permissions and applicable privacy/security requirements.</p></div>
     </section>
 
     <section className="section faq-section">

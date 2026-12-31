@@ -1832,3 +1832,281 @@ body,html{max-width:100%}
 .page-hero.service-page-hero .service-hero-highlights svg {
   color: #128e91 !important;
 }
+
+/* Animated software wordmark lanes */
+.software-logo-marquee{display:grid;gap:18px;margin:42px auto 28px;width:100%;overflow:hidden;position:relative;isolation:isolate}
+.software-logo-marquee:before,.software-logo-marquee:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:clamp(28px,6vw,90px);pointer-events:none}
+.software-logo-marquee:before{left:0;background:linear-gradient(90deg,#f5f9fc 0%,rgba(245,249,252,0) 100%)}
+.software-logo-marquee:after{right:0;background:linear-gradient(270deg,#f5f9fc 0%,rgba(245,249,252,0) 100%)}
+.software-logo-lane{width:100%;overflow:hidden;padding:5px 0}
+.software-logo-track{display:flex;width:max-content;will-change:transform;animation:software-marquee-left 48s linear infinite}
+.software-logo-lane-reverse .software-logo-track{animation-name:software-marquee-right;animation-duration:54s}
+.software-logo-group{display:flex;align-items:center;gap:18px;padding-right:18px;flex:0 0 auto}
+.software-logo-card{height:94px;width:204px;flex:0 0 204px;display:flex;align-items:center;justify-content:center;padding:13px 17px;border:1px solid rgba(22,82,117,.09);border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px rgba(16,56,83,.045);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.software-logo-card img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.software-logo-card:hover{transform:translateY(-3px);border-color:rgba(18,133,177,.28);box-shadow:0 12px 28px rgba(16,56,83,.09)}
+.software-logo-marquee:hover .software-logo-track,.software-logo-marquee:focus-within .software-logo-track{animation-play-state:paused}
+@keyframes software-marquee-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes software-marquee-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.technology-section .technology-disclaimer{max-width:900px;margin:25px auto 0;text-align:center;color:#718393;font-size:12px;line-height:1.75}
+@media(max-width:700px){
+ .software-logo-marquee{gap:12px;margin:28px auto 22px}
+ .software-logo-group{gap:12px;padding-right:12px}
+ .software-logo-card{width:158px;flex-basis:158px;height:76px;padding:10px 12px;border-radius:13px}
+ .software-logo-track{animation-duration:38s}
+ .software-logo-lane-reverse .software-logo-track{animation-duration:44s}
+}
+@media(prefers-reduced-motion:reduce){
+ .software-logo-track,.software-logo-lane-reverse .software-logo-track{animation:none}
+ .software-logo-marquee{overflow-x:auto}
+}
+
+/* Homepage network visual: centered MBH mark and mobile-safe node layout */
+.network-core {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 12px 14px;
+}
+.network-core .core-mark {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 7px !important;
+  padding: 0 !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  letter-spacing: -1.2px !important;
+  text-indent: 0 !important;
+  transform: none !important;
+  font-kerning: normal;
+}
+.network-core strong,
+.network-core small {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+}
+.network-node {
+  z-index: 3;
+  box-sizing: border-box;
+}
+.network-core { z-index: 2; }
+
+@media (max-width: 560px) {
+  .oa-hero-media {
+    height: 340px;
+    min-height: 340px;
+    overflow: hidden;
+  }
+  .network-visual {
+    inset: 0;
+    overflow: hidden;
+  }
+  .network-core {
+    width: 154px !important;
+    height: 116px !important;
+    padding: 10px 12px !important;
+    border-radius: 16px;
+  }
+  .network-core .core-mark {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+    font-size: 17px !important;
+    margin-bottom: 6px !important;
+    border-radius: 13px;
+  }
+  .network-core strong { font-size: 10px !important; }
+  .network-core small { font-size: 8px !important; }
+
+  .network-node {
+    width: 64px !important;
+    height: 62px !important;
+    padding: 5px 3px;
+    gap: 4px;
+    border-radius: 11px;
+  }
+  .network-node svg { width: 17px; height: 17px; }
+  .network-node span { font-size: 8px; line-height: 1.15; }
+
+  /* Three clear nodes across the top and two at the bottom,
+     keeping all five outside the central MBH workflow card. */
+  .node-practice {
+    top: 7% !important;
+    left: 3% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+  .node-payer {
+    top: 7% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+  }
+  .node-specialty {
+    top: 7% !important;
+    right: 3% !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+  }
+  .node-lab {
+    bottom: 8% !important;
+    left: 13% !important;
+    top: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  .node-hospital {
+    bottom: 8% !important;
+    right: 13% !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+  }
+  .media-caption {
+    z-index: 4;
+    bottom: 9px;
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+    font-size: 8px;
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 380px) {
+  .network-node {
+    width: 58px !important;
+    height: 58px !important;
+  }
+  .node-lab { left: 8% !important; }
+  .node-hospital { right: 8% !important; }
+  .network-core {
+    width: 142px !important;
+    height: 110px !important;
+  }
+}
+
+/* Genuine software brand marks: keep square marks and wide wordmarks balanced. */
+.software-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+}
+.software-logo-card img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.software-logo-card-icon img {
+  width: 58px;
+  height: 58px;
+  max-width: 76%;
+  max-height: 76%;
+  object-fit: contain;
+}
+.software-logo-card-wordmark img {
+  width: 100%;
+  height: auto;
+  max-height: 62px;
+  object-fit: contain;
+}
+@media (max-width: 700px) {
+  .software-logo-card-icon img {
+    width: 48px;
+    height: 48px;
+  }
+  .software-logo-card-wordmark img {
+    max-height: 48px;
+  }
+}
+
+/* Software logos: consistent brand mark area, readable name and graceful fallback */
+.software-logo-marquee{overflow:hidden}
+.software-logo-card{
+  height:118px;
+  width:214px;
+  flex:0 0 214px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 15px;
+  border:1px solid rgba(22,82,117,.11);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 7px 22px rgba(16,56,83,.045);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.software-logo-image-wrap{
+  width:100%;
+  height:57px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.software-logo-image-wrap img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:52px;
+  object-fit:contain;
+}
+.software-logo-fallback{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:46px;
+  height:46px;
+  border-radius:13px;
+  background:linear-gradient(145deg,#e7f5fb,#d9eafa);
+  border:1px solid rgba(12,111,164,.16);
+  color:#0876b9;
+  font-size:25px;
+  line-height:1;
+  font-weight:850;
+  letter-spacing:-1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+.software-logo-name{
+  display:block;
+  width:100%;
+  overflow:hidden;
+  color:#263f55;
+  font-size:11px;
+  line-height:1.25;
+  font-weight:750;
+  letter-spacing:.05px;
+  text-align:center;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.software-logo-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(18,133,177,.28);
+  box-shadow:0 12px 28px rgba(16,56,83,.09);
+}
+@media(max-width:700px){
+  .software-logo-card{width:172px;flex-basis:172px;height:104px;padding:10px 12px;gap:7px}
+  .software-logo-image-wrap{height:49px}
+  .software-logo-image-wrap img{max-height:44px}
+  .software-logo-name{font-size:10px}
+  .software-logo-fallback{width:40px;height:40px;font-size:22px;border-radius:11px}
+}

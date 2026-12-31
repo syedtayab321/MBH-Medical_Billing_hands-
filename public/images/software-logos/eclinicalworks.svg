@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="112" viewBox="0 0 360 112" role="img" aria-labelledby="title">
+<title id="title">eClinicalWorks</title>
+<rect width="360" height="112" rx="14" fill="#ffffff"/>
+<g transform="translate(20 18)">
+  <rect x="0" y="0" width="76" height="76" rx="19" fill="#168e83" opacity=".10"/>
+  <path d="M17 53 L17 23 Q17 17 23 17 L53 17 Q59 17 59 23 L59 53 Q59 59 53 59 L23 59 Q17 59 17 53Z" fill="#168e83" opacity=".14"/>
+  <text x="38" y="52" text-anchor="middle" font-family="sans-serif,Arial,sans-serif" font-size="35" font-weight="700" fill="#168e83">e</text>
+</g>
+<text x="112" y="67" font-family="sans-serif,Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="-.5" fill="#263e53">eClinicalWorks</text>
+</svg>
